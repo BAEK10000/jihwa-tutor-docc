@@ -40,12 +40,16 @@ echo "▸ docc convert"
 ARCHIVE="$(mktemp -d)/JihwaTutor.doccarchive"
 xcrun docc convert "$DOCC" \
   --output-path "$ARCHIVE" \
+  --warnings-as-errors \
   --transform-for-static-hosting \
   --hosting-base-path jihwa-tutor-docc \
   "${FLAGS[@]}"
 
+echo "▸ 실습 코드로 완성 프로젝트 ZIP 생성"
+python3 "$ROOT/Scripts/package-tutorial.py" "$ARCHIVE" "$ROOT/examples/JihwaTutor-Final.zip"
+
 echo "▸ 저장소 루트에 반영"
-for d in css data documentation images img index js downloads videos; do
+for d in css data documentation tutorials images img index js downloads videos; do
   rm -rf "${ROOT:?}/$d"
 done
 rm -f "$ROOT"/{developer-og-twitter.jpg,developer-og.jpg,favicon.ico,favicon.svg,index.html,metadata.json}
@@ -61,17 +65,17 @@ cat > "$ROOT/index.html" <<'HTML'
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta http-equiv="refresh" content="0; url=./documentation/jihwatutor/">
-    <title>지화 튜터 문서로 이동 중…</title>
+    <meta http-equiv="refresh" content="0; url=./tutorials/jihwatutortutorials/">
+    <title>지화 튜터 실습으로 이동 중…</title>
     <script>
-      const destination = new URL("documentation/jihwatutor/", window.location.href);
+      const destination = new URL("tutorials/jihwatutortutorials/", window.location.href);
       destination.search = window.location.search;
       destination.hash = window.location.hash;
       window.location.replace(destination.href);
     </script>
   </head>
   <body>
-    <p><a href="./documentation/jihwatutor/">지화 튜터 문서 열기</a></p>
+    <p><a href="./tutorials/jihwatutortutorials/">지화 튜터 실습 시작하기</a></p>
   </body>
 </html>
 HTML

@@ -8,6 +8,8 @@
 
 ## Overview
 
+Xcode를 열고 한 단계씩 따라 하려면 <doc:JihwaTutorTutorials>에서 시작하세요.
+
 @Row {
     @Column {
         ## 3시간 50분

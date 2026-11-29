@@ -1,0 +1,49 @@
+@Tutorial(time: 40) {
+    @Intro(title: "5. 자음 19개와 모음 21개로 확장하기") {
+        연습할 글자를 직접 고르고, 손가락별 막대에서 어떤 관절이 허용 오차를 넘었는지 확인합니다. 이 단계까지는 Vision Pro 시뮬레이터만으로 진행할 수 있습니다.
+
+        @Image(source: step5.jpg, alt: "자음과 모음 선택 버튼, 판정 카드, 손가락별 오차를 보여 주는 화면")
+    }
+
+    @Section(title: "40개 기준 포즈와 글자 선택기 연결하기") {
+        @ContentAndMedia {
+            3단계에서 ㄱ 하나만 갖고 있던 표를 40개 예시로 채웁니다. 손가락을 비슷하게 접더라도 손바닥 방향이 달라지면 다른 결과가 나올 수 있습니다.
+        }
+        @Steps {
+            @Step {
+                `ReferenceLibrary.swift` 전체를 교체하세요. `placeholders`에서 ㅗ와 ㅜ를 찾아 비교합니다. 두 예시의 굽힘과 벌림 값은 같고 손바닥 방향은 각각 `up`과 `down`입니다. 표에는 실측으로 교체할 수 있는 40개의 임시 기준이 들어 있습니다.
+
+                @Code(name: "ReferenceLibrary.swift", file: "ReferenceLibrary.swift")
+            }
+            @Step {
+                `JamoPicker.swift`를 앱 타깃에 추가하세요. 자음 19개와 모음 21개로 나눈 버튼이 `selection`을 바꿉니다.
+
+                @Code(name: "JamoPicker.swift", file: "JamoPicker.swift")
+            }
+        }
+    }
+
+    @Section(title: "다섯 손가락의 허용 오차 비교하기") {
+        @ContentAndMedia {
+            막대 끝은 현재 오차이고 세로선은 그 손가락의 허용 오차입니다. ‘초과’, ‘통과’, ‘완화’라는 글자를 함께 표시해 수치와 상태를 읽을 수 있게 합니다.
+        }
+        @Steps {
+            @Step {
+                `ErrorChart.swift`를 추가하세요. 각 손가락에 속한 관절 세 개 가운데 가장 큰 오차를 대표값으로 표시합니다.
+
+                @Code(name: "ErrorChart.swift", file: "ErrorChart.swift")
+            }
+            @Step {
+                `TutorView.swift` 전체를 교체하세요. 선택기를 `model.target`에 연결하고, 그 값이 바뀔 때마다 `.task(id:)`가 새 글자로 채점을 다시 시작하게 합니다.
+
+                @Code(name: "TutorView.swift", file: "L5-TutorView.swift")
+            }
+            @Step {
+                **⌘R**로 실행하고 ㅗ와 ㅜ를 번갈아 누르세요. 판정 원 안의 글자가 선택과 함께 바뀝니다. 슬라이더를 0°에 놓고 ㅊ을 선택하세요. 현재 예시 기준에서 약지와 새끼 줄에는 ‘완화’가 표시되고, 두 줄의 허용 오차선은 중지보다 오른쪽에 있습니다.
+            }
+            @Step {
+                중지에 더할 오차를 30°로 바꾸세요. 중지 막대가 허용 오차선을 넘어 ‘초과’가 되고 판정 카드는 중지를 펴 달라고 안내합니다. 화면 맨 아래의 ‘혼동 쌍’은 현재 예시 표에서 서로 너무 가까운 글자 쌍의 수입니다. 실제 학습자의 지화 정확도를 뜻하는 수치는 아닙니다.
+            }
+        }
+    }
+}

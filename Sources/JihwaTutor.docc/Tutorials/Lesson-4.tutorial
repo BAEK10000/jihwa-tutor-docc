@@ -1,0 +1,56 @@
+@Tutorial(time: 45) {
+    @Intro(title: "4. 손가락 오차를 채점하고 피드백 주기") {
+        ㄱ을 연습하는 동안 가상 손의 중지 하나를 조금 더 접어 봅니다. 앱이 어느 손가락을 어떻게 움직이면 되는지 알려 주고, 자세를 유지하면 통과를 표시하도록 만듭니다.
+
+        @Image(source: step4.jpg, alt: "중지의 굽힘 오차를 교정하는 판정 화면")
+    }
+
+    @Section(title: "오차에서 교정 문장 만들기") {
+        @ContentAndMedia {
+            세 파일을 앱 타깃에 추가합니다. 한 프레임을 채점하는 계산, 문장을 고르는 규칙, 여러 프레임을 지켜보고 통과를 확정하는 코드를 나눠 작성합니다.
+        }
+        @Steps {
+            @Step {
+                `PoseMatcher.swift`를 만들고 코드를 넣으세요. `match`는 실제 굽힘과 기준 굽힘의 차이를 관절별 허용 오차로 나눕니다. 가장 크게 어긋난 관절의 비율도 판정에 반영하므로, 한 손가락만 틀려도 다른 열네 관절에 묻히지 않습니다.
+
+                @Code(name: "PoseMatcher.swift", file: "PoseMatcher.swift")
+            }
+            @Step {
+                `Coaching.swift`를 만드세요. `advice(for:)`에서 오차 비율이 가장 큰 관절의 번호를 3으로 나누면 손가락 번호를 구할 수 있습니다. 기준보다 더 접은 관절에는 펴 달라는 문장을 돌려줍니다.
+
+                @Code(name: "Coaching.swift", file: "Coaching.swift")
+            }
+            @Step {
+                `Stabilizer.swift`를 추가하세요. `dwell`은 0.4초입니다. 첫 통과 프레임에서 타이머를 시작하고 같은 글자가 이 시간 동안 기준을 충족하면 `confirmed`가 채워집니다.
+
+                @Code(name: "Stabilizer.swift", file: "Stabilizer.swift")
+            }
+        }
+    }
+
+    @Section(title: "채점 화면에서 중지 오차 바꿔 보기") {
+        @ContentAndMedia {
+            앞 절의 계산을 가상 손에 연결합니다. 기록을 마친 뒤 실행을 새로 시작하면 ㄱ의 초기 기준값으로 같은 실험을 반복할 수 있습니다.
+        }
+        @Steps {
+            @Step {
+                `TutorModel.swift`를 만들고 코드를 넣으세요. `practice`가 프레임을 받을 때마다 목표 포즈와 비교하고, 판정과 교정 문장을 화면에 전달합니다. 슬라이더로 입력한 각도는 라디안으로 바꿔 가상 손의 중지에 더합니다.
+
+                @Code(name: "TutorModel.swift", file: "L4-TutorModel.swift")
+            }
+            @Step {
+                `VerdictCard.swift`를 만들고 판정 카드를 추가하세요. ‘조금 더’는 교정이 필요한 상태이고, ‘유지하세요’는 기준을 충족한 채 0.4초가 지나기를 기다리는 상태입니다.
+
+                @Code(name: "VerdictCard.swift", file: "VerdictCard.swift")
+            }
+            @Step {
+                `TutorView.swift` 전체를 교체하세요. `.environment(model)`로 카드에 모델을 전달하고, `.task`에서 가상 손을 재생합니다.
+
+                @Code(name: "TutorView.swift", file: "L4-TutorView.swift")
+            }
+            @Step {
+                **⌘R**로 실행한 뒤 슬라이더를 **30°**로 올리세요. 카드에 ‘중지를 조금 더 펴 주세요.’가 뜨는지 확인합니다. 값을 **0°**로 내리고 잠시 기다리면 원이 차오르고 ‘통과’가 표시됩니다. 다시 30°로 올리면 교정 문장이 돌아옵니다.
+            }
+        }
+    }
+}

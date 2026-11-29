@@ -6,6 +6,8 @@
 
 소개문부터 단계별 구성, 코드 보완 사항과 완료 기준까지 정리한 DocC 개정안입니다.
 
+프로젝트를 함께 만들려면 [지화 튜터 실습 시작하기](https://moogoochung.github.io/jihwa-tutor-docc/tutorials/jihwatutortutorials/)를 여세요.
+
 ## 튜토리얼 제작 환경
 
 - **실행 기기** Apple Vision Pro 실기기

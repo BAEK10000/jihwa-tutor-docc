@@ -2,7 +2,9 @@
 
 visionOS 튜토리얼 **지화 실시간 학습 튜터 만들기** 의 원본과 빌드 결과물입니다.
 
-- 문서: <https://moogoochung.github.io/jihwa-tutor-docc/>
+- 단계별 실습: <https://moogoochung.github.io/jihwa-tutor-docc/tutorials/jihwatutortutorials/>
+- 완성 프로젝트: <https://moogoochung.github.io/jihwa-tutor-docc/examples/JihwaTutor-Final.zip>
+- 참고 문서: <https://moogoochung.github.io/jihwa-tutor-docc/documentation/jihwatutor/>
 - 문서 개선안: <https://moogoochung.github.io/jihwa-tutor-docc/improvement/>
 - 호스팅 기준 경로는 저장소 이름과 같은 `jihwa-tutor-docc` 로 맞춰져 있습니다.
 
@@ -40,9 +42,8 @@ visionOS 튜토리얼 **지화 실시간 학습 튜터 만들기** 의 원본과
 1. **코드를 고칠 때는 Xcode 프로젝트를 먼저 고치고 빌드해 통과시킵니다.**
    문서에만 코드를 적으면 규칙 ①("모든 코드는 실제로 빌드되는 프로젝트에서 복사")이 깨집니다.
    프로젝트 위치가 다르면 `XCODE_SOURCES=... ./Scripts/build-docs.sh` 로 알려 주세요.
-2. `Sources/JihwaTutor.docc/` 의 Markdown을 고칩니다.
-3. `./Scripts/build-docs.sh` — 소스를 동기화하고, `Source-Files.md` 를 다시 만들고,
-   검사한 뒤 저장소 루트의 정적 사이트를 갱신합니다.
+2. `Sources/JihwaTutor.docc/`에서 참고 문서(.md)와 단계별 실습(Tutorials/*.tutorial)을 고칩니다.
+3. `./Scripts/build-docs.sh`를 실행하면 소스 검사와 DocC 빌드를 거쳐 정적 사이트를 갱신합니다. 같은 빌드에서 실습 순서대로 코드 패널을 모아 완성 프로젝트 ZIP을 생성합니다.
 4. `git diff` 로 확인하고 커밋 · 푸시합니다. GitHub Actions가 배포합니다.
 
 빌드 없이 검사만 하려면 `./Scripts/build-docs.sh --check`.
@@ -83,7 +84,7 @@ struct JihwaTutorApp: App {
 
 **Settings → Pages → Build and deployment → Source** 가 **GitHub Actions** 로 되어 있어야 합니다.
 `main` 에 푸시하면 `.github/workflows/pages.yml` 이 저장소 내용을 그대로 배포합니다.
-루트 주소를 열면 `index.html` 이 `/documentation/jihwatutor/` 로 보냅니다 —
+루트 주소를 열면 `index.html` 이 `/tutorials/jihwatutortutorials/` 로 보냅니다 —
 이 파일은 `docc` 가 만드는 것을 덮어쓴 것이며, `build-docs.sh` 가 매번 다시 씁니다.
 
 > 저장소 이름을 바꾸면 DocC 자산 경로도 달라집니다.
