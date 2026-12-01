@@ -1,46 +1,56 @@
-@Tutorial(time: 35) {
+@Tutorial(time: 30) {
     @Intro(title: "2. 손 모양을 22개 값으로 표현하기") {
-        손가락을 펴면 굽힘각은 0도, 직각으로 굽히면 90도입니다. 좌표 세 개를 직접 바꾸면서 각도 계산을 시험한 뒤, 한 프레임의 굽힘·벌림·손바닥 방향을 확인합니다.
+        손가락을 펴면 굽힘각은 0도, 직각으로 굽히면 90도입니다. 관절 좌표에서 굽힘·벌림·손바닥 방향을 구하는 함수를 작성하고, 미리 준비된 테스트 손으로 계산 결과를 확인합니다.
 
         @Image(source: "step2.jpg", alt: "손 특징이 굽힘 15개, 벌림 4개, 손바닥 법선 3개로 나뉜 예")
     }
 
-    @Section(title: "관절 좌표에서 특징 추출하기") {
+    @Section(title: "관절 좌표에서 각도 구하기") {
         @ContentAndMedia {
-            굽힘각은 한 손가락 안의 관절 세 점으로, 벌림각은 이웃한 두 손가락의 방향으로 구합니다. 손목에서 검지와 새끼손가락 뿌리로 향하는 두 벡터의 외적은 손바닥 면에 수직인 방향을 줍니다.
+            굽힘각은 한 손가락 안의 관절 세 점으로, 벌림각은 이웃한 두 손가락의 방향으로 구합니다. 손목에서 검지와 새끼손가락 뿌리로 향하는 두 벡터의 외적은 손바닥 면에 수직인 방향을 줍니다. 손가락마다 어떤 관절을 차례로 읽는지는 `jointChains`에 이미 적혀 있습니다.
 
             @Image(source: "hand-feature-diagram.svg", alt: "굽힘과 벌림, 손바닥 방향을 손 특징으로 표현하는 구조")
         }
 
         @Steps {
             @Step {
-                1단계의 `PoseFeature.swift`를 열고 전체를 교체하세요. `extract(from:chirality:)`는 추적 중인 손목 좌표계를 기준으로 관절 위치를 구합니다. 왼손의 x축 부호를 뒤집은 뒤, 손목에서 중지 뿌리까지 거리가 2cm보다 큰 프레임을 계산에 사용합니다.
+                `PoseFeature+Angles.swift`의 `jointAngle`을 채우세요. 가운데 점을 꼭짓점으로 두 벡터 사이의 각을 구하고 180°에서 뺍니다. 관절이 겹쳐 벡터 길이가 0에 가까울 때는 0을 돌려줍니다.
 
-                @Code(name: "PoseFeature.swift", file: "PoseFeature.swift")
+                @Code(name: "PoseFeature+Angles.swift", file: "L2-Angles-1.swift", previousFile: "Starter-PoseFeature+Angles.swift")
             }
 
             @Step {
-                `PoseFeature+Angles.swift`를 새로 만들고 전체 코드를 복사한 뒤 **⌘B**로 빌드하세요. `jointAngle`은 가운데 점을 꼭짓점으로 삼고, 관절이 겹쳐 벡터 길이가 0에 가까울 때는 0을 돌려줍니다. `bendAngles`가 이 함수를 손가락마다 세 번씩 호출합니다.
+                `bendAngles`를 채우세요. `jointChains`의 손가락마다 연속한 세 점으로 `jointAngle`을 세 번 호출해 모두 15개를 만듭니다.
 
-                @Code(name: "PoseFeature+Angles.swift", file: "PoseFeature+Angles.swift")
+                @Code(name: "PoseFeature+Angles.swift", file: "L2-Angles-2.swift", previousFile: "L2-Angles-1.swift")
+            }
+
+            @Step {
+                `spreadAngles`와 `palmNormal`을 채우세요. 벌림은 너클에서 손끝으로 향하는 방향끼리의 각이고, 손바닥 법선은 검지 너클과 새끼 너클 위치의 외적을 정규화한 값입니다.
+
+                @Code(name: "PoseFeature+Angles.swift", file: "PoseFeature+Angles.swift", previousFile: "L2-Angles-2.swift")
+            }
+
+            @Step {
+                `PoseFeature.swift`의 `extract(from:chirality:)`를 채우세요. 관절 위치를 손목 좌표계로 옮기고, 왼손은 x축 부호를 뒤집습니다. 손목에서 중지 뿌리까지 거리가 2cm보다 큰 프레임만 방금 만든 세 함수로 계산합니다. 이 함수는 6단계에서 실제 손을 읽을 때 사용합니다.
+
+                @Code(name: "PoseFeature.swift", file: "PoseFeature.swift", previousFile: "Starter-PoseFeature.swift")
             }
         }
     }
 
-    @Section(title: "테스트 관절을 펴고 굽혀 보기") {
+    @Section(title: "테스트 손을 펴고 굽혀 보기") {
         @ContentAndMedia {
-            시뮬레이터에서는 가상 손이 보낸 22개 특징과, 직접 지정한 세 좌표의 각도를 한 화면에서 확인합니다. 실제 손 스켈레톤을 연결하면 같은 계산 함수를 다시 사용합니다.
+            시뮬레이터에는 손 스켈레톤이 없으므로, **단계별 확인** 탭의 2단계 칸은 코드로 만든 테스트 오른손 좌표를 방금 작성한 함수에 넣어 결과를 보여 줍니다.
         }
 
         @Steps {
             @Step {
-                기존 `TutorView.swift`를 교체하고 **⌘R**을 누르세요. 화면에 **굽힘 15개**, **벌림 4개**, **손바닥 법선 3개**와 **합계 22차원**이 뜹니다. 가상 손의 법선은 코드에 지정한 대로 (0, 0, 1)입니다.
-
-                @Code(name: "TutorView.swift", file: "L2-TutorView.swift")
+                **⌘R**로 실행하고 **단계별 확인** 탭의 2단계 칸을 보세요. **굽힘 15개**는 모두 0, **벌림 4개**는 `45 0 0 0`, **손바닥 법선**은 `0.00 0.00 1.00`이고 **합계 22차원**이 표시됩니다. 엄지만 비스듬히 놓여 있어서 첫 벌림값만 45°입니다.
             }
 
             @Step {
-                **테스트 관절을 직각으로 굽히기**를 켜세요. 세 번째 점이 (0, 2, 0)에서 (1, 1, 0)으로 옮겨지면서 굽힘각이 0°에서 90°로 바뀝니다. 다시 껐을 때 0°로 돌아오면 관절 각도 계산이 동작합니다. 다음 단계에서 이 특징을 자모별 기준 포즈와 연결합니다.
+                **테스트 손의 검지 가운데 관절을 직각으로 굽히기**를 켜세요. 굽힘의 다섯 번째 값 `bend[4]`가 0에서 90으로 바뀌고, 검지 방향이 달라져 벌림 앞 두 값이 `64 51`로 커집니다. 다시 끄면 처음 값으로 돌아옵니다. 다음 단계에서 이 특징을 자모별 기준 포즈와 연결합니다.
             }
         }
     }
