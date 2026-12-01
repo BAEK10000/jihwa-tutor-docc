@@ -7,7 +7,7 @@ struct Coach: Sendable {
     var orientationTolerance: Float = 0.44
 
     func advice(for match: PoseMatch) -> String? {
-        // TODO(4단계): 오차 비율이 가장 큰 관절 하나를 골라 고칠 방향을 문장으로 만드세요.
+        // TODO(3단계): 오차 비율이 가장 큰 관절 하나를 골라 고칠 방향을 문장으로 만드세요.
         nil
     }
 

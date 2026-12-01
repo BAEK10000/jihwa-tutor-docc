@@ -1,13 +1,15 @@
-@Tutorial(time: 20) {
-    @Intro(title: "1. 가상 손의 굽힘각 읽기") {
-        스타터 프로젝트를 열고, 시뮬레이터 안에서 오른손 프레임을 직접 만들어 흘려보냅니다. 프레임마다 굽힘각을 조금씩 바꾸면 화면에서 손 떨림과 중지의 오차를 관찰할 수 있습니다.
+@Tutorial(time: 35) {
+    @Intro(title: "1. 손 모양을 22개 값으로 표현하기") {
+        손가락을 펴면 굽힘각은 0도, 직각으로 굽히면 90도입니다. 관절 좌표에서 굽힘·벌림·손바닥 방향을 구하는 함수를 작성하고, 미리 준비된 테스트 손으로 계산 결과를 확인합니다.
 
-        @Image(source: "step1.jpg", alt: "가상 손의 관절 굽힘각 15개와 오른손 표시")
+        @Image(source: "step2.jpg", alt: "손 특징이 굽힘 15개, 벌림 4개, 손바닥 법선 3개로 나뉜 예")
     }
 
     @Section(title: "스타터 프로젝트 열기") {
         @ContentAndMedia {
-            스타터 프로젝트에는 화면, 자모 40자 표, 손 추적 권한 문구 같은 설정이 이미 들어 있습니다. 이 튜토리얼에서는 손 데이터를 읽고 채점하는 코드만 작성합니다.
+            스타터 프로젝트에는 화면, 자모 40자 기준표, 손 추적 권한 문구가 이미 들어 있습니다. 이 튜토리얼에서는 손 모양을 숫자로 읽고 채점하는 코드만 작성합니다.
+
+            시뮬레이터에는 실제 손이 없으므로 `MockHandFeed`가 가짜 손 데이터를 보냅니다. 선택한 글자의 기준 포즈에 작은 떨림을 더하고, 중지 가운데 관절에는 일부러 오차를 실은 프레임을 약 11밀리초마다 만듭니다. 5단계 전까지는 이 가짜 손으로 채점과 피드백을 확인합니다.
         }
 
         @Steps {
@@ -16,51 +18,61 @@
             }
 
             @Step {
-                실행 대상에서 **Apple Vision Pro** 시뮬레이터를 고르고 **⌘R**을 누르세요. 창 왼쪽에 **연습**과 **단계별 확인** 탭이 보입니다. 1~3단계는 **단계별 확인** 탭에서, 4~6단계는 **연습** 탭에서 결과를 확인합니다.
+                실행 대상에서 **Apple Vision Pro** 시뮬레이터를 고르고 **⌘R**을 누르세요. 창 왼쪽에 **연습**과 **단계별 확인** 탭이 보입니다. **단계별 확인** 탭 맨 위에서 가짜 손의 굽힘각 15개가 움직이면 준비가 끝났습니다. 1~2단계는 이 탭에서, 3~5단계는 **연습** 탭에서 결과를 확인합니다.
             }
 
             @Step {
-                **⌘⇧F**로 `TODO(1단계)`를 검색하세요. 이번 단계에서 채울 자리 세 곳이 나옵니다. 다른 단계의 `TODO`는 그대로 두어도 앱이 빌드되고 실행됩니다.
-            }
-
-            @Step {
-                `HandSample.swift`를 열어 읽어 보세요. 고칠 곳은 없습니다. `HandSample`은 한 프레임의 특징과 손의 좌우, 시각을 함께 전달하고, `HandFeed`를 따르는 타입은 `samples` 스트림으로 프레임을 순서대로 내보냅니다. 이 단계의 가짜 손과 6단계의 실제 손이 같은 형태로 프레임을 냅니다.
-
-                @Code(name: "HandSample.swift", file: "HandSample.swift")
+                **⌘⇧F**로 `TODO(1단계)`를 검색하세요. 이번 단계에서 채울 함수가 나옵니다. 다른 단계의 `TODO`는 그대로 두어도 앱이 빌드되고 실행됩니다.
             }
         }
     }
 
-    @Section(title: "가상 손을 재생하고 변화 확인하기") {
+    @Section(title: "관절 좌표에서 각도 구하기") {
         @ContentAndMedia {
-            각도 단위는 라디안입니다. 굽힘 배열의 0~2번은 엄지, 3~5번은 검지, 6~8번은 중지입니다. 한 손가락 안에서는 뿌리에서 끝 순서로 세 값을 읽습니다. 가짜 손은 `ReferenceLibrary`에 들어 있는 기준 포즈 주변에서 흔들립니다.
+            굽힘각은 한 손가락 안의 관절 세 점으로, 벌림각은 이웃한 두 손가락의 방향으로 구합니다. 손목에서 검지와 새끼손가락 뿌리로 향하는 두 벡터의 외적은 손바닥 면에 수직인 방향을 줍니다. 손가락마다 어떤 관절을 차례로 읽는지는 `jointChains`에 이미 적혀 있습니다.
+
+            @Image(source: "hand-feature-diagram.svg", alt: "굽힘과 벌림, 손바닥 방향을 손 특징으로 표현하는 구조")
         }
 
         @Steps {
             @Step {
-                `MockHandFeed.swift`의 `perturb(_:phase:)`를 채우세요. 15개 굽힘값에 작은 진동을 넣고, 중지 가운데 관절인 `bend[7]`에는 `injectedError`만큼 더합니다. 이 숫자들은 화면 동작을 시험하는 합성 데이터입니다.
+                `PoseFeature+Angles.swift`의 `jointAngle`을 채우세요. 가운데 점을 꼭짓점으로 두 벡터 사이의 각을 구하고 180°에서 뺍니다. 관절이 겹쳐 벡터 길이가 0에 가까울 때는 0을 돌려줍니다.
 
-                @Code(name: "MockHandFeed.swift", file: "L1-MockHandFeed-1.swift", previousFile: "Starter-MockHandFeed.swift")
+                @Code(name: "PoseFeature+Angles.swift", file: "L1-Angles-1.swift", previousFile: "Starter-PoseFeature+Angles.swift")
             }
 
             @Step {
-                같은 파일의 `start()`를 채우세요. `Task` 안에서 약 11밀리초마다 선택한 글자의 기준 포즈를 읽고, `perturb`로 만든 프레임을 `continuation`에 넣습니다. `stop()`이 이 `Task`를 취소하면 반복이 끝납니다.
+                `bendAngles`를 채우세요. `jointChains`의 손가락마다 연속한 세 점으로 `jointAngle`을 세 번 호출해 모두 15개를 만듭니다.
 
-                @Code(name: "MockHandFeed.swift", file: "MockHandFeed.swift", previousFile: "L1-MockHandFeed-1.swift")
+                @Code(name: "PoseFeature+Angles.swift", file: "L1-Angles-2.swift", previousFile: "L1-Angles-1.swift")
             }
 
             @Step {
-                `LabView.swift`의 `play(injectedError:)`를 채우세요. 가짜 손을 시작한 뒤 `for await`로 받은 최신 프레임을 `sample`에 넣습니다. 화면을 그리는 나머지 코드는 이미 들어 있습니다. 뷰의 `.task(id:)`가 토글 값이 바뀔 때마다 이 함수를 다시 시작합니다.
+                `spreadAngles`와 `palmNormal`을 채우세요. 벌림은 너클에서 손끝으로 향하는 방향끼리의 각이고, 손바닥 법선은 검지 너클과 새끼 너클 위치의 외적을 정규화한 값입니다.
 
-                @Code(name: "LabView.swift", file: "L1-LabView.swift", previousFile: "Starter-LabView.swift")
+                @Code(name: "PoseFeature+Angles.swift", file: "PoseFeature+Angles.swift", previousFile: "L1-Angles-2.swift")
             }
 
             @Step {
-                **⌘R**로 실행하고 **단계별 확인** 탭을 여세요. 손가락마다 굽힘값 세 개가 움직이고 아래에 **손 크기 0.090m · 손 오른쪽**이 표시됩니다. 중지 줄의 가운데 값인 `bend[7]`은 약 1.84입니다.
+                `PoseFeature.swift`의 `extract(from:chirality:)`를 채우세요. 관절 위치를 손목 좌표계로 옮기고, 왼손은 x축 부호를 뒤집습니다. 손목에서 중지 뿌리까지 거리가 2cm보다 큰 프레임만 방금 만든 세 함수로 계산합니다. 이 함수는 5단계에서 실제 손을 읽을 때 사용합니다.
+
+                @Code(name: "PoseFeature.swift", file: "PoseFeature.swift", previousFile: "Starter-PoseFeature.swift")
+            }
+        }
+    }
+
+    @Section(title: "테스트 손을 펴고 굽혀 보기") {
+        @ContentAndMedia {
+            시뮬레이터에는 손 스켈레톤이 없으므로, **단계별 확인** 탭의 1단계 칸은 코드로 만든 테스트 오른손 좌표를 방금 작성한 함수에 넣어 결과를 보여 줍니다.
+        }
+
+        @Steps {
+            @Step {
+                **⌘R**로 실행하고 **단계별 확인** 탭의 1단계 칸을 보세요. **굽힘 15개**는 모두 0, **벌림 4개**는 `45 0 0 0`, **손바닥 법선**은 `0.00 0.00 1.00`이고 **합계 22차원**이 표시됩니다. 엄지만 비스듬히 놓여 있어서 첫 벌림값만 45°입니다.
             }
 
             @Step {
-                **중지 가운데 관절 bend[7]에 오차 0.35 더하기**를 끄세요. `bend[7]`이 약 1.84에서 약 1.49로 내려가고 이웃 관절의 값은 전과 비슷합니다. 3단계에서 기준 포즈를 기록할 때도 이 토글을 끈 상태로 둡니다.
+                **테스트 손의 검지 가운데 관절을 직각으로 굽히기**를 켜세요. 굽힘의 다섯 번째 값 `bend[4]`가 0에서 90으로 바뀌고, 검지 방향이 달라져 벌림 앞 두 값이 `64 51`로 커집니다. 다시 끄면 처음 값으로 돌아옵니다. 다음 단계에서 이 특징을 자모별 기준 포즈와 연결합니다.
             }
         }
     }

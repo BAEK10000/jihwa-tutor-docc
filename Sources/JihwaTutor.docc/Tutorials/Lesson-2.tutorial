@@ -1,56 +1,46 @@
-@Tutorial(time: 30) {
-    @Intro(title: "2. 손 모양을 22개 값으로 표현하기") {
-        손가락을 펴면 굽힘각은 0도, 직각으로 굽히면 90도입니다. 관절 좌표에서 굽힘·벌림·손바닥 방향을 구하는 함수를 작성하고, 미리 준비된 테스트 손으로 계산 결과를 확인합니다.
+@Tutorial(time: 20) {
+    @Intro(title: "2. 기준 포즈 기록하기") {
+        ㄱ의 손 모양을 다섯 번 기록해 기준값을 만들어 봅니다. 시뮬레이터에서 한 프레임씩 골라 담고, 손가락마다 세 관절의 굽힘이 얼마나 달라졌는지 확인합니다.
 
-        @Image(source: "step2.jpg", alt: "손 특징이 굽힘 15개, 벌림 4개, 손바닥 법선 3개로 나뉜 예")
+        @Image(source: step3.jpg, alt: "기준 포즈 기록을 보여 주는 visionOS 화면")
     }
 
-    @Section(title: "관절 좌표에서 각도 구하기") {
+    @Section(title: "기록한 포즈를 기준으로 등록하기") {
         @ContentAndMedia {
-            굽힘각은 한 손가락 안의 관절 세 점으로, 벌림각은 이웃한 두 손가락의 방향으로 구합니다. 손목에서 검지와 새끼손가락 뿌리로 향하는 두 벡터의 외적은 손바닥 면에 수직인 방향을 줍니다. 손가락마다 어떤 관절을 차례로 읽는지는 `jointChains`에 이미 적혀 있습니다.
-
-            @Image(source: "hand-feature-diagram.svg", alt: "굽힘과 벌림, 손바닥 방향을 손 특징으로 표현하는 구조")
+            `ReferenceLibrary.swift`의 `placeholders`에는 자모 40자의 연습용 기준 포즈가 이미 들어 있습니다. 이 값은 기록과 채점 동작을 시험하기 위한 예시입니다. 여기에 기록한 포즈로 한 글자의 기준을 바꾸는 `register`를 작성합니다.
         }
 
         @Steps {
             @Step {
-                `PoseFeature+Angles.swift`의 `jointAngle`을 채우세요. 가운데 점을 꼭짓점으로 두 벡터 사이의 각을 구하고 180°에서 뺍니다. 관절이 겹쳐 벡터 길이가 0에 가까울 때는 0을 돌려줍니다.
+                `register(_:samples:)`에서 평균을 구하세요. 굽힘 15개와 벌림 4개는 산술 평균을 내고, 손바닥 법선은 더한 뒤 다시 정규화합니다. 평균을 `table`에 넣고 이 글자를 `measured`에 표시합니다. 표준편차는 다음 스텝에서 채우므로 지금은 빈 배열을 돌려줍니다.
 
-                @Code(name: "PoseFeature+Angles.swift", file: "L2-Angles-1.swift", previousFile: "Starter-PoseFeature+Angles.swift")
+                @Code(name: "ReferenceLibrary.swift", file: "L2-ReferenceLibrary-1.swift", previousFile: "Starter-ReferenceLibrary.swift")
             }
 
             @Step {
-                `bendAngles`를 채우세요. `jointChains`의 손가락마다 연속한 세 점으로 `jointAngle`을 세 번 호출해 모두 15개를 만듭니다.
+                관절별 표준편차를 구해 돌려주세요. 평균은 이후 프레임과 비교할 기준이고, 표준편차는 기록한 프레임 사이의 차이입니다. 숙련자의 표준편차는 허용 오차를 정하는 출발점이 됩니다.
 
-                @Code(name: "PoseFeature+Angles.swift", file: "L2-Angles-2.swift", previousFile: "L2-Angles-1.swift")
-            }
-
-            @Step {
-                `spreadAngles`와 `palmNormal`을 채우세요. 벌림은 너클에서 손끝으로 향하는 방향끼리의 각이고, 손바닥 법선은 검지 너클과 새끼 너클 위치의 외적을 정규화한 값입니다.
-
-                @Code(name: "PoseFeature+Angles.swift", file: "PoseFeature+Angles.swift", previousFile: "L2-Angles-2.swift")
-            }
-
-            @Step {
-                `PoseFeature.swift`의 `extract(from:chirality:)`를 채우세요. 관절 위치를 손목 좌표계로 옮기고, 왼손은 x축 부호를 뒤집습니다. 손목에서 중지 뿌리까지 거리가 2cm보다 큰 프레임만 방금 만든 세 함수로 계산합니다. 이 함수는 6단계에서 실제 손을 읽을 때 사용합니다.
-
-                @Code(name: "PoseFeature.swift", file: "PoseFeature.swift", previousFile: "Starter-PoseFeature.swift")
+                @Code(name: "ReferenceLibrary.swift", file: "ReferenceLibrary.swift", previousFile: "L2-ReferenceLibrary-1.swift")
             }
         }
     }
 
-    @Section(title: "테스트 손을 펴고 굽혀 보기") {
+    @Section(title: "다섯 프레임 기록하고 비교하기") {
         @ContentAndMedia {
-            시뮬레이터에는 손 스켈레톤이 없으므로, **단계별 확인** 탭의 2단계 칸은 코드로 만든 테스트 오른손 좌표를 방금 작성한 함수에 넣어 결과를 보여 줍니다.
+            코드에서는 라디안으로 계산하고 화면에서는 도 단위로 표시합니다. 기록 화면은 **단계별 확인** 탭의 2단계 칸에 이미 들어 있습니다.
         }
 
         @Steps {
             @Step {
-                **⌘R**로 실행하고 **단계별 확인** 탭의 2단계 칸을 보세요. **굽힘 15개**는 모두 0, **벌림 4개**는 `45 0 0 0`, **손바닥 법선**은 `0.00 0.00 1.00`이고 **합계 22차원**이 표시됩니다. 엄지만 비스듬히 놓여 있어서 첫 벌림값만 45°입니다.
+                **⌘R**로 실행하고 **단계별 확인** 탭을 여세요. 맨 위 가짜 손 칸의 오차 토글을 끈 뒤, ‘현재 포즈 기록’을 잠시 간격을 두고 다섯 번 누릅니다. 버튼에 **5/5**가 표시되면 ‘평균 등록’을 누르세요. 엄지부터 새끼까지 다섯 줄에 숫자가 세 개씩 나타납니다.
             }
 
             @Step {
-                **테스트 손의 검지 가운데 관절을 직각으로 굽히기**를 켜세요. 굽힘의 다섯 번째 값 `bend[4]`가 0에서 90으로 바뀌고, 검지 방향이 달라져 벌림 앞 두 값이 `64 51`로 커집니다. 다시 끄면 처음 값으로 돌아옵니다. 다음 단계에서 이 특징을 자모별 기준 포즈와 연결합니다.
+                **연습** 탭으로 가서 자모 선택판의 ㄴ을 눌렀다가 다시 ㄱ을 누르세요. ㄴ에서는 ‘기준 포즈는 아직 자리표시자입니다’ 경고가 보이고, 방금 등록한 ㄱ에서는 사라집니다.
+            }
+
+            @Step {
+                **단계별 확인** 탭에서 ‘다시 기록’을 누르고 간격을 바꿔 다섯 프레임을 새로 모으세요. 값이 작게 나오는 이유는 가상 손에 작은 떨림만 주었기 때문입니다. 등록값은 앱을 종료하면 초기화됩니다. 실제 지화 기준을 만들 때는 숙련자가 만든 손 모양을 별도로 측정해야 합니다.
             }
         }
     }

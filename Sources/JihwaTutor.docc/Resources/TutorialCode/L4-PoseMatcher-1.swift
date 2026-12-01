@@ -88,7 +88,7 @@ struct PoseMatcher: Sendable {
     /// 40자 전체와 비교해 가장 가까운 순으로 돌려준다. 프레임당 1ms 예산 안에 든다.
     @MainActor
     func rank(_ feature: PoseFeature, in library: ReferenceLibrary) -> [PoseMatch] {
-        // TODO(5단계): 기준 표의 모든 글자와 비교해 가까운 순으로 정렬하세요.
+        // TODO(4단계): 기준 표의 모든 글자와 비교해 가까운 순으로 정렬하세요.
         []
     }
 }

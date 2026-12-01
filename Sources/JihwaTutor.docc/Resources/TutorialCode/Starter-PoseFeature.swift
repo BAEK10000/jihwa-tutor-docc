@@ -40,7 +40,7 @@ struct PoseFeature: Equatable, Codable, Sendable {
     /// 왼손은 x축을 뒤집어 오른손 기준표 하나로 판정한다.
     static func extract(from skeleton: HandSkeleton,
                         chirality: HandAnchor.Chirality = .right) -> PoseFeature? {
-        // TODO(2단계): 관절 좌표를 손목 기준으로 옮겨 22개 특징을 만드세요.
+        // TODO(1단계): 관절 좌표를 손목 기준으로 옮겨 22개 특징을 만드세요.
         nil
     }
 }

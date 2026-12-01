@@ -5,7 +5,7 @@ typealias JointReader = (HandSkeleton.JointName) -> SIMD3<Float>
 
 /// 세 관절이 이루는 굽힘각. 편 손가락은 0에 가깝다.
 func jointAngle(_ a: SIMD3<Float>, _ b: SIMD3<Float>, _ c: SIMD3<Float>) -> Float {
-    // TODO(2단계): 가운데 점 b를 꼭짓점으로 하는 굽힘각을 구하세요. 편 손가락은 0입니다.
+    // TODO(1단계): 가운데 점 b를 꼭짓점으로 하는 굽힘각을 구하세요. 편 손가락은 0입니다.
     0
 }
 
@@ -13,19 +13,19 @@ extension PoseFeature {
 
     /// 손가락마다 3개씩, 뿌리에서 끝 방향으로 열다섯 개.
     static func bendAngles(_ local: JointReader) -> [Float] {
-        // TODO(2단계): jointChains를 따라 손가락마다 굽힘각 세 개를 구하세요.
+        // TODO(1단계): jointChains를 따라 손가락마다 굽힘각 세 개를 구하세요.
         []
     }
 
     /// 인접한 손가락 방향 벡터 사이의 각. 네 개.
     static func spreadAngles(_ local: JointReader) -> [Float] {
-        // TODO(2단계): 이웃한 손가락 방향 사이의 각 네 개를 구하세요.
+        // TODO(1단계): 이웃한 손가락 방향 사이의 각 네 개를 구하세요.
         []
     }
 
     /// 손바닥 법선은 손목·검지너클·새끼너클 세 점의 외적으로 구한다.
     static func palmNormal(_ local: JointReader) -> SIMD3<Float> {
-        // TODO(2단계): 검지 너클과 새끼 너클의 외적으로 손바닥 방향을 구하세요.
+        // TODO(1단계): 검지 너클과 새끼 너클의 외적으로 손바닥 방향을 구하세요.
         .zero
     }
 

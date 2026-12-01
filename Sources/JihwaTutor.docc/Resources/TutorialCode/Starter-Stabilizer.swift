@@ -16,7 +16,7 @@ final class Stabilizer {
     private(set) var progress: Double = 0
 
     func feed(_ best: PoseMatch, at time: TimeInterval) {
-        // TODO(4단계): 같은 글자가 dwell 동안 기준을 지키면 confirmed를 채우세요.
+        // TODO(3단계): 같은 글자가 dwell 동안 기준을 지키면 confirmed를 채우세요.
     }
 
     func reset() {

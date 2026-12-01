@@ -30,7 +30,7 @@ final class HandTrackingFeed: HandFeed {
     static var isSupported: Bool { HandTrackingProvider.isSupported }
 
     func start() async {
-        // TODO(6단계): ARKitSession에 손 추적 제공자를 등록하고, 앵커 업데이트를 handle(_:)로 넘기세요.
+        // TODO(5단계): ARKitSession에 손 추적 제공자를 등록하고, 앵커 업데이트를 handle(_:)로 넘기세요.
     }
 
     func stop() {
@@ -41,6 +41,6 @@ final class HandTrackingFeed: HandFeed {
     }
 
     private func handle(_ anchor: HandAnchor) {
-        // TODO(6단계): 고른 손의 스켈레톤에서 특징을 뽑아 샘플로 보내세요.
+        // TODO(5단계): 고른 손의 스켈레톤에서 특징을 뽑아 샘플로 보내세요.
     }
 }

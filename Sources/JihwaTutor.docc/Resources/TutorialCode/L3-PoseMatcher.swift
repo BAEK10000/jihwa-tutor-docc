@@ -66,7 +66,7 @@ struct PoseMatcher: Sendable {
 
     /// 관절 15개의 허용 오차. 기본은 전부 같고, 약지·새끼 분리를 요구하는 글자에서만 그 여섯이 넓어진다.
     func bendTolerances(for reference: PoseFeature) -> [Float] {
-        // TODO(5단계): 약지 · 새끼를 따로 접어야 하는 글자에서는 그 여섯 관절을 넓게 보세요.
+        // TODO(4단계): 약지 · 새끼를 따로 접어야 하는 글자에서는 그 여섯 관절을 넓게 보세요.
         [Float](repeating: bendTolerance, count: PoseFeature.bendCount)
     }
 
@@ -74,14 +74,14 @@ struct PoseMatcher: Sendable {
     /// 요구하는 글자만 자동으로 골라내므로 손으로 목록을 관리하지 않는다.
     /// 자리표시자 표에서는 ㄸ · ㅃ · ㅉ · ㅊ · ㅌ · ㅍ · ㅒ · ㅖ · ㅞ · ㅠ · ㅣ 가 걸린다.
     func demandsFingerDecoupling(_ reference: PoseFeature) -> Bool {
-        // TODO(5단계): 기준 포즈에서 약지와 새끼의 굽힘 차이가 허용 오차를 넘는지 보세요.
+        // TODO(4단계): 기준 포즈에서 약지와 새끼의 굽힘 차이가 허용 오차를 넘는지 보세요.
         false
     }
 
     /// 40자 전체와 비교해 가장 가까운 순으로 돌려준다. 프레임당 1ms 예산 안에 든다.
     @MainActor
     func rank(_ feature: PoseFeature, in library: ReferenceLibrary) -> [PoseMatch] {
-        // TODO(5단계): 기준 표의 모든 글자와 비교해 가까운 순으로 정렬하세요.
+        // TODO(4단계): 기준 표의 모든 글자와 비교해 가까운 순으로 정렬하세요.
         []
     }
 }

@@ -63,12 +63,19 @@ final class TutorModel {
     func start() async {
         guard activeFeed == nil else { return }
 
-        // TODO(6단계): 손 추적을 지원하는 기기에서는 HandTrackingFeed로 실제 손을 받으세요.
-        let mock = MockHandFeed()
-        mock.target = target
-        mock.injectedError = mockError
-        let feed: any HandFeed = mock
-        usingMockData = true
+        let feed: any HandFeed
+        if HandTrackingFeed.isSupported {
+            let live = HandTrackingFeed()
+            live.preferredChirality = handedness
+            feed = live
+            usingMockData = false
+        } else {
+            let mock = MockHandFeed()
+            mock.target = target
+            mock.injectedError = mockError
+            feed = mock
+            usingMockData = true
+        }
 
         activeFeed = feed
         await feed.start()
@@ -128,6 +135,13 @@ final class TutorModel {
         fingerNote = coach.note(for: match)
         confirmed = stabilizer.confirmed
         holdProgress = stabilizer.progress
+
+        overlay.update(match: match,
+                       reference: reference,
+                       wrist: sample.wristTransform,
+                       span: sample.handSpan,
+                       tolerances: match.bendTolerance,
+                       mode: overlayMode)
 
         lastFrameCost = (CFAbsoluteTimeGetCurrent() - t0) * 1000
     }

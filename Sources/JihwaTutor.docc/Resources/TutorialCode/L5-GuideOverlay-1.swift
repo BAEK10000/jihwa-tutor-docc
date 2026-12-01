@@ -57,7 +57,7 @@ final class GuideOverlay {
     /// 관절마다 허용 오차가 다르다. 약지·새끼를 관대하게 보는 글자에서
     /// 그 두 손가락이 늘 진하게 보이면 사용자는 고칠 수 없는 것을 고치려 든다.
     func highlight(_ errors: [Float], tolerances: [Float]) {
-        // TODO(6단계): 관절 오차가 허용 오차보다 클수록 그 뼈대를 진하게 칠하세요.
+        // TODO(5단계): 관절 오차가 허용 오차보다 클수록 그 뼈대를 진하게 칠하세요.
     }
 
     func update(match: PoseMatch,

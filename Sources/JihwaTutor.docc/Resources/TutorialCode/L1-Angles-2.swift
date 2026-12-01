@@ -15,19 +15,25 @@ extension PoseFeature {
 
     /// 손가락마다 3개씩, 뿌리에서 끝 방향으로 열다섯 개.
     static func bendAngles(_ local: JointReader) -> [Float] {
-        // TODO(2단계): jointChains를 따라 손가락마다 굽힘각 세 개를 구하세요.
-        []
+        var out: [Float] = []
+        out.reserveCapacity(bendCount)
+        for chain in jointChains {
+            for i in 0..<3 {
+                out.append(jointAngle(local(chain[i]), local(chain[i + 1]), local(chain[i + 2])))
+            }
+        }
+        return out
     }
 
     /// 인접한 손가락 방향 벡터 사이의 각. 네 개.
     static func spreadAngles(_ local: JointReader) -> [Float] {
-        // TODO(2단계): 이웃한 손가락 방향 사이의 각 네 개를 구하세요.
+        // TODO(1단계): 이웃한 손가락 방향 사이의 각 네 개를 구하세요.
         []
     }
 
     /// 손바닥 법선은 손목·검지너클·새끼너클 세 점의 외적으로 구한다.
     static func palmNormal(_ local: JointReader) -> SIMD3<Float> {
-        // TODO(2단계): 검지 너클과 새끼 너클의 외적으로 손바닥 방향을 구하세요.
+        // TODO(1단계): 검지 너클과 새끼 너클의 외적으로 손바닥 방향을 구하세요.
         .zero
     }
 

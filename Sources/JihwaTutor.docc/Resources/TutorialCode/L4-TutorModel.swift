@@ -63,7 +63,7 @@ final class TutorModel {
     func start() async {
         guard activeFeed == nil else { return }
 
-        // TODO(6단계): 손 추적을 지원하는 기기에서는 HandTrackingFeed로 실제 손을 받으세요.
+        // TODO(5단계): 손 추적을 지원하는 기기에서는 HandTrackingFeed로 실제 손을 받으세요.
         let mock = MockHandFeed()
         mock.target = target
         mock.injectedError = mockError
@@ -117,9 +117,13 @@ final class TutorModel {
         guard let reference = ReferenceLibrary.shared.reference(for: target) else { return }
         let match = matcher.match(sample.feature, to: reference, jamo: target)
 
+        // 목표와 다른 글자를 짚고 있으면 그것도 알려 준다.
+        let ranked = matcher.rank(sample.feature, in: ReferenceLibrary.shared)
+
         stabilizer.feed(match, at: sample.timestamp)
 
         currentMatch = match
+        bestGuess = ranked.first
         advice = coach.advice(for: match)
         fingerNote = coach.note(for: match)
         confirmed = stabilizer.confirmed

@@ -54,7 +54,7 @@ final class ReferenceLibrary {
     /// 관절별 표준편차가 곧 초기 허용 오차가 된다.
     @discardableResult
     func register(_ jamo: Jamo, samples: [PoseFeature]) -> (mean: PoseFeature, stdDev: [Float])? {
-        // TODO(3단계): 기록한 포즈들의 평균을 기준으로 등록하고, 관절별 표준편차를 돌려주세요.
+        // TODO(2단계): 기록한 포즈들의 평균을 기준으로 등록하고, 관절별 표준편차를 돌려주세요.
         nil
     }
 

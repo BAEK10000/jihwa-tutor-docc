@@ -43,7 +43,7 @@ final class GuideOverlay {
     /// 손목을 원점, 손 크기를 1로 두고 만든 기준 뼈대를
     /// 사용자의 손목 변환과 손 크기로 되돌려 놓는다.
     func align(wrist: simd_float4x4, span: Float, mode: Mode) {
-        // TODO(6단계): 뼈대를 손목 위치와 손 크기에 맞춰 옮기세요.
+        // TODO(5단계): 뼈대를 손목 위치와 손 크기에 맞춰 옮기세요.
     }
 
     /// 오차가 큰 관절만 불투명하게 만든다.
@@ -51,7 +51,7 @@ final class GuideOverlay {
     /// 관절마다 허용 오차가 다르다. 약지·새끼를 관대하게 보는 글자에서
     /// 그 두 손가락이 늘 진하게 보이면 사용자는 고칠 수 없는 것을 고치려 든다.
     func highlight(_ errors: [Float], tolerances: [Float]) {
-        // TODO(6단계): 관절 오차가 허용 오차보다 클수록 그 뼈대를 진하게 칠하세요.
+        // TODO(5단계): 관절 오차가 허용 오차보다 클수록 그 뼈대를 진하게 칠하세요.
     }
 
     func update(match: PoseMatch,

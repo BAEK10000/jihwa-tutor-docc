@@ -58,6 +58,6 @@ final class HandTrackingFeed: HandFeed {
     }
 
     private func handle(_ anchor: HandAnchor) {
-        // TODO(6단계): 고른 손의 스켈레톤에서 특징을 뽑아 샘플로 보내세요.
+        // TODO(5단계): 고른 손의 스켈레톤에서 특징을 뽑아 샘플로 보내세요.
     }
 }

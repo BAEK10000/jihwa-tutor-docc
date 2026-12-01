@@ -63,7 +63,7 @@ final class TutorModel {
     func start() async {
         guard activeFeed == nil else { return }
 
-        // TODO(6단계): 손 추적을 지원하는 기기에서는 HandTrackingFeed로 실제 손을 받으세요.
+        // TODO(5단계): 손 추적을 지원하는 기기에서는 HandTrackingFeed로 실제 손을 받으세요.
         let mock = MockHandFeed()
         mock.target = target
         mock.injectedError = mockError
@@ -112,6 +112,6 @@ final class TutorModel {
     // MARK: - 루프
 
     private func consume(_ sample: HandSample) {
-        // TODO(4단계): 한 프레임을 채점하고 판정 · 교정 문장 · 진행률을 갱신하세요.
+        // TODO(3단계): 한 프레임을 채점하고 판정 · 교정 문장 · 진행률을 갱신하세요.
     }
 }

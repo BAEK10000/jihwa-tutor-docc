@@ -1,7 +1,7 @@
 import ARKit
 import SwiftUI
 
-/// 1~3단계에서 만든 코드를 확인하는 화면.
+/// 1~2단계에서 만든 코드를 확인하는 화면.
 /// 연습 화면과 따로 가짜 손을 재생하므로 몰입 공간을 열지 않아도 된다.
 struct LabView: View {
     @State private var sample: HandSample?
@@ -27,13 +27,19 @@ struct LabView: View {
 
     /// 가짜 손을 재생하고, 받은 프레임을 화면에 넘긴다.
     private func play(injectedError: Float) async {
-        // TODO(1단계): MockHandFeed를 시작하고 for await로 프레임을 받아 sample에 넣으세요.
+        let feed = MockHandFeed()
+        feed.injectedError = injectedError
+        await feed.start()
+        defer { feed.stop() }
+        for await frame in feed.samples {
+            sample = frame
+        }
     }
 
-    // MARK: - 1단계 · 가상 손
+    // MARK: - 가짜 손
 
     private var handData: some View {
-        GroupBox("1단계 · 가상 손의 굽힘각 (라디안)") {
+        GroupBox("가짜 손 · 굽힘각 (라디안)") {
             VStack(alignment: .leading, spacing: 8) {
                 Toggle("중지 가운데 관절 bend[7]에 오차 0.35 더하기", isOn: $injectError)
                 if let sample {
@@ -47,7 +53,7 @@ struct LabView: View {
                     Text("손 크기 \(format(sample.handSpan, digits: 3))m · 손 \(sample.chirality == .right ? "오른쪽" : "왼쪽")")
                         .font(.caption)
                 } else {
-                    Label("아직 프레임이 오지 않습니다. 1단계 코드를 채우세요.", systemImage: "hourglass")
+                    Label("가짜 손 데이터를 기다리는 중입니다.", systemImage: "hourglass")
                         .foregroundStyle(.secondary)
                 }
             }
@@ -55,13 +61,13 @@ struct LabView: View {
         }
     }
 
-    // MARK: - 2단계 · 22개 특징
+    // MARK: - 1단계 · 22개 특징
 
     private var features: some View {
         let feature = PoseFeature(bend: PoseFeature.bendAngles(testJoint),
                                   spread: PoseFeature.spreadAngles(testJoint),
                                   palmNormal: PoseFeature.palmNormal(testJoint))
-        return GroupBox("2단계 · 테스트 손을 22개 값으로") {
+        return GroupBox("1단계 · 테스트 손을 22개 값으로") {
             VStack(alignment: .leading, spacing: 12) {
                 Toggle("테스트 손의 검지 가운데 관절을 직각으로 굽히기", isOn: $bentIndex)
                 values("굽힘 (도)", feature.bend.map { $0 * 180 / .pi })
@@ -89,12 +95,12 @@ struct LabView: View {
         return .zero   // 손목
     }
 
-    // MARK: - 3단계 · 기준 포즈 기록
+    // MARK: - 2단계 · 기준 포즈 기록
 
     private var recorder: some View {
-        GroupBox("3단계 · ㄱ 기준 포즈 기록") {
+        GroupBox("2단계 · ㄱ 기준 포즈 기록") {
             VStack(alignment: .leading, spacing: 12) {
-                Text("1단계의 오차 토글을 끈 뒤 기록하세요. 등록값은 앱을 끄면 사라집니다.")
+                Text("맨 위 가짜 손의 오차 토글을 끈 뒤 기록하세요. 등록값은 앱을 끄면 사라집니다.")
                     .font(.caption)
                     .foregroundStyle(.secondary)
                 HStack {
